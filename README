@@ -1,0 +1,45 @@
+# ESP32 Stepper Controller
+
+## Project Overview
+
+This project implements a modular firmware architecture for controlling a 28BYJ-48 stepper motor using an ESP32. It is written in C++ with the Arduino framework and built with PlatformIO. The firmware accepts text commands over a UART connection and converts them into absolute or relative motor motion, speed changes, and position queries.
+
+The software is organized into four functional modules:
+
+- `StepperDriver` handles direct GPIO control of the 4-wire motor using an 8-step drive sequence.
+- `MotionController` manages target position, current position, and timed stepping.
+- `CommandParser` interprets incoming serial commands.
+- `UartInterface` provides line-based communication through the serial monitor.
+
+In the current source, the motor driver is initialized on GPIO pins `19`, `18`, `5`, and `17`. At startup, the firmware opens the serial interface at `9600` baud, initializes the driver, sets a default target position of `4096` steps, and sets the motion speed to `600` steps/s.
+
+## Supported Commands
+
+The UART interface accepts the following commands:
+
+| Command | Function |
+| `pos <value>` | Set absolute target position |
+| `move <value>` | Move relative to the current position |
+| `speed <value>` | Set speed in steps per second |
+| `setpos <value>` | Define the current logical position |
+| `pos?` or `getpos` | Return the current position |
+| `stop` | Stop motion by setting target to current position |
+| `help` | Print the list of supported commands |
+
+## Build and Execution
+
+The PlatformIO configuration targets the `esp32dev` board with the Arduino framework:
+
+- Environment: `esp32dev`
+- Platform: `espressif32`
+- Monitor speed: `9600`
+
+Typical PlatformIO commands are:
+
+- `pio run`
+- `pio run -t upload`
+- `pio device monitor -b 9600`
+
+## Project Status
+
+The repository currently contains source code and a placeholder `test` directory, but no implemented automated tests. The present snapshot also shows minor declaration inconsistencies between headers and source files, so a clean build may require small corrective changes before deployment.
